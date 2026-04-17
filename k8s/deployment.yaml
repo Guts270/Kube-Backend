@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploymentahmedback
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: appahmedback
+  template:
+    metadata:
+      labels:
+        app: appahmedback
+    spec:
+      containers:
+        - name: containerahmedback
+          image: ghcr.io/Guts270/repo-backend-:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 4000
+          envFrom:
+            - configMapRef:
+                name: config-backend
+            - secretRef:
+                name: config-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: serviceahmedback
+spec:
+  selector:
+    app: appahmedback
+  ports:
+    - port: 4000
+      targetPort: 4000 
